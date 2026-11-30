@@ -959,6 +959,7 @@ html[data-video-alpha="no"] .player--star .player__video {
 }
 .footer__row a {
   margin-left: auto;
+  padding-block: 0.25rem; /* QA fix: touch target was 23px tall */
   color: var(--on-navy);
 }
 .footer :focus-visible {
@@ -1007,6 +1008,17 @@ html[data-video-alpha="no"] .player--star .player__video {
   .contact__lede,
   .contact__actions {
     grid-column: 1 / span 8;
+  }
+}
+
+/* QA fix: between 761 and 1023px the full nav row plus the demo button ran
+   141px past the viewport at 768px. Section links now hide below 1024px. */
+@media (max-width: 1023px) {
+  .nav {
+    display: none;
+  }
+  .masthead__cta {
+    margin-left: auto;
   }
 }
 

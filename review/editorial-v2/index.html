@@ -27,25 +27,28 @@
   <body data-alpha-probe="../shared/media/alpha-probe.webm">
     <a class="skip" href="#main">Skip to content</a>
 
+    <!-- The bar lives outside the masthead header so it can stay sticky for the
+         whole page (inside the header it scrolled away with the wordmark). -->
+    <div class="masthead__bar">
+      <a class="masthead__logo" href="#top" aria-label="Boulevard Cosmos, back to top">
+        <img src="../../assets/brand/logo-transparent-round-144w.png" alt="" width="54" height="36" />
+      </a>
+      <nav class="masthead__nav" aria-label="Sections">
+        <a href="#film">The film</a>
+        <a href="#vision">Vision</a>
+        <a href="#essay">Our approach</a>
+        <a href="#star">Star</a>
+        <a href="#demo">Demonstration</a>
+        <a href="#standards">Standards</a>
+      </nav>
+      <a class="masthead__contact" href="#contact">Contact</a>
+      <a class="masthead__demo" href="https://tally.so/r/MeVgPX" target="_blank" rel="noopener noreferrer">Request a demo</a>
+      <button class="masthead__menu" type="button" aria-expanded="false" aria-controls="contents" data-menu>
+        <span class="masthead__menu-open">Contents</span><span class="masthead__menu-close">Close</span>
+      </button>
+    </div>
+
     <header class="masthead" id="top">
-      <div class="masthead__bar">
-        <a class="masthead__logo" href="#top" aria-label="Boulevard Cosmos, back to top">
-          <img src="../../assets/brand/logo-transparent-round-144w.png" alt="" width="54" height="36" />
-        </a>
-        <nav class="masthead__nav" aria-label="Sections">
-          <a href="#film">The film</a>
-          <a href="#vision">Vision</a>
-          <a href="#essay">Our approach</a>
-          <a href="#star">Star</a>
-          <a href="#demo">Demonstration</a>
-          <a href="#standards">Standards</a>
-        </nav>
-        <a class="masthead__contact" href="#contact">Contact</a>
-        <a class="masthead__demo" href="https://tally.so/r/MeVgPX" target="_blank" rel="noopener noreferrer">Request a demo</a>
-        <button class="masthead__menu" type="button" aria-expanded="false" aria-controls="contents" data-menu>
-          <span class="masthead__menu-open">Contents</span><span class="masthead__menu-close">Close</span>
-        </button>
-      </div>
       <nav class="contents-panel" id="contents" aria-label="Contents" hidden data-menu-panel>
         <ol class="contents-panel__list">
           <li><a href="#film"><strong>The film</strong><span>Boulevard Cosmos, introduced in its own words</span></a></li>

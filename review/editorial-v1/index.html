@@ -26,21 +26,24 @@
   <body data-alpha-probe="../shared/media/alpha-probe.webm">
     <a class="skip" href="#main">Skip to content</a>
 
+    <!-- The bar lives outside the masthead header so it can stay sticky for the
+         whole page (inside the header it scrolled away with the wordmark). -->
+    <div class="masthead__bar">
+      <a class="masthead__logo" href="#top" aria-label="Boulevard Cosmos, back to top">
+        <img src="../../assets/brand/logo-transparent-round-144w.png" alt="" width="54" height="36" />
+      </a>
+      <nav class="masthead__nav" aria-label="Sections">
+        <a href="#film">The film</a>
+        <a href="#vision">Vision</a>
+        <a href="#essay">Our approach</a>
+        <a href="#star">Star</a>
+        <a href="#demo">Demonstration</a>
+        <a href="#standards">Standards</a>
+      </nav>
+      <a class="masthead__cta" href="#contact">Contact</a>
+    </div>
+
     <header class="masthead" id="top">
-      <div class="masthead__bar">
-        <a class="masthead__logo" href="#top" aria-label="Boulevard Cosmos, back to top">
-          <img src="../../assets/brand/logo-transparent-round-144w.png" alt="" width="54" height="36" />
-        </a>
-        <nav class="masthead__nav" aria-label="Sections">
-          <a href="#film">The film</a>
-          <a href="#vision">Vision</a>
-          <a href="#essay">Our approach</a>
-          <a href="#star">Star</a>
-          <a href="#demo">Demonstration</a>
-          <a href="#standards">Standards</a>
-        </nav>
-        <a class="masthead__cta" href="#contact">Contact</a>
-      </div>
       <p class="masthead__word" aria-hidden="true"><span>Boulevard</span> <span>Cosmos</span></p>
       <div class="masthead__rule">
         <p>AI HR consulting company</p>

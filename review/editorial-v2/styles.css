@@ -148,8 +148,8 @@ a {
   position: sticky;
   top: 0;
   z-index: 50;
-  margin: 0 calc(-1 * var(--inline-vw));
-  padding: 0 var(--inline-vw);
+  margin: 0;
+  padding: 0 var(--inline);
   height: 68px;
   display: flex;
   align-items: center;

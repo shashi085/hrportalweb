@@ -9,6 +9,7 @@ Three independent homepage prototypes for CEO review. Each lives in its own fold
 | B. Modern AI Studio | `review/ai-studio-v1/` | `https://www.boulevardcosmos.com/review/ai-studio-v1/` |
 | C. Contemporary Editorial | `review/editorial-v1/` | `https://www.boulevardcosmos.com/review/editorial-v1/` |
 | C v2. Contemporary Editorial, refined (preferred foundation) | `review/editorial-v2/` | `https://www.boulevardcosmos.com/review/editorial-v2/` |
+| A v2. Executive Premium, refined (current preferred foundation) | `review/executive-v2/` | `https://www.boulevardcosmos.com/review/executive-v2/` |
 
 ## Versioning rules
 
@@ -192,3 +193,31 @@ frozen `player-v1.js` / `player-v1.css`, and has its own `index.html`, `styles.c
 | Star demo | Three margin notes, adapted from B's cards and set as editorial marginalia (a rule, an orbit-coloured node, one sentence). They sit behind the transparent film, so they read beside the phone recordings and hide behind the slides. The poster is now the transparent phone frame, so the notes, orbit and phone read before playback. Each note restates something the recording shows. The notes are hidden under 1081 px and when the browser cannot draw alpha. |
 | Transitions | Every neutral spread now shares one paper ground (v1 alternated paper and white), separated by hairlines rather than colour flips. The navy cover lost some empty space above the film. Navy, meadow and gold remain whole spreads, each bordered by paper. |
 | Legibility | Inactive approach items are no longer faded with opacity (about 2:1 contrast in v1). They use grey type at 5:1 or better, and the active item gains a gold rule. The masthead animation now ends with no clipping (negative insets). Captions, notes and the colophon go up to 15–16 px, and supporting text is darker. |
+
+
+## A v2. Executive Premium, refined (`review/executive-v2/`)
+
+New build guided by executive-v1, which stays unchanged. It uses the shared media and the frozen
+`player-v1.*`, and has its own `index.html`, `styles.css` and `script.js`.
+
+- **Colour:** warm white `#FAF9F6` (page), porcelain `#F1F3F6`, pale blue `#E7EDF5`, line `#DEE3EA`,
+  navy `#0F2A5F` / `#0A1D44`, ink `#101B30`, blue-gray `#556179`. Gold `#D4A72C` and green
+  `#3C8F3A` appear only as the logo's star point and orbit nodes. Navy owns two spreads: the vision
+  and mission, and the contact close.
+- **Type:** Manrope variable (Google Fonts, OFL), one family. Hero `clamp(2.375rem → 4.125rem)`
+  (38–66 px), section titles `clamp(1.875rem → 2.75rem)` (30–44 px), body 17 px / 1.7 (16 px on
+  mobile), vision `clamp(1.5rem → 2.375rem)` / 1.32, mission 17–20 px / 1.7.
+- **Grid:** 12 columns on a 1176 px measure, 24 px gutters (16 px under 760 px). Header 72 px
+  (64 px on mobile).
+- **Shape:** 8 px buttons, 10 px demo notes, 6 px frames; hairlines rather than boxes.
+- **Company film:** opens the page in a white architectural frame on a porcelain band with
+  colonnade verticals. The logo's orbit (ellipse, navy and green nodes, gold star point) is drawn
+  once around it on load.
+- **Star:** a porcelain section with Garry (#042) and his caption, then four capabilities that
+  quote the employee questions from the demo, then the theatre. The theatre uses the transparent
+  phone poster and three margin notes behind the film (adapted from B, restyled), hidden under
+  1024 px.
+- **Navigation:** a sticky warm-white bar that gains a hairline on scroll. Under 1024 px, a "Menu"
+  button opens a panel with every section plus the demo link and email (Escape, a link, or a click
+  outside closes it). Under 520 px the header demo button moves into the menu.
+- **Motion:** only the orbit drawing; off under reduced motion.

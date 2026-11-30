@@ -54,6 +54,13 @@
     return m + ":" + (s < 10 ? "0" : "") + s;
   }
 
+  // The total is rounded to the nearest second so the player agrees with the
+  // durations written on the pages (1:12 and 4:10); elapsed time counts up
+  // from 0:00 the usual way.
+  function fmtTotal(t) {
+    return fmt(Math.round(t));
+  }
+
   function spoken(t) {
     var m = Math.floor(t / 60);
     var s = Math.floor(t % 60);
@@ -145,12 +152,12 @@
     bar.className = "player__bar";
     bar.innerHTML =
       '<button type="button" class="player__btn player__toggle" aria-label="Play ' + label + '">' + icon("play") + "</button>" +
-      '<span class="player__time"><span class="player__now">0:00</span><span class="player__sep" aria-hidden="true">/</span><span class="player__total">' + fmt(this.knownDuration) + "</span></span>" +
+      '<span class="player__time"><span class="player__now">0:00</span><span class="player__sep" aria-hidden="true">/</span><span class="player__total">' + fmtTotal(this.knownDuration) + "</span></span>" +
       '<input class="player__seek" type="range" min="0" max="' + (this.knownDuration || 0) + '" step="0.1" value="0" aria-label="Seek ' + label + '">' +
       '<button type="button" class="player__btn player__mute" aria-label="Mute">' + icon("sound") + "</button>" +
       '<input class="player__volume" type="range" min="0" max="1" step="0.05" value="1" aria-label="Volume">' +
       (this.phoneRatio
-        ? '<button type="button" class="player__btn player__phone" aria-pressed="false" title="Zoom onto the phone recordings">' + icon("phone") + '<span class="player__btn-label">Phone view</span></button>'
+        ? '<button type="button" class="player__btn player__phone" aria-pressed="false" aria-label="Phone view: zoom onto the phone recordings" title="Zoom onto the phone recordings">' + icon("phone") + '<span class="player__btn-label">Phone view</span></button>'
         : "") +
       '<button type="button" class="player__btn player__fs" aria-label="Full screen">' + icon("expand") + "</button>";
     this.root.appendChild(bar);
@@ -175,10 +182,16 @@
         if (p !== self && !p.video.paused) p.video.pause();
       });
       v.muted = false;
+      if (self.root.dataset.state === "error") {
+        // retry: reload the source list after a failed request
+        self.say("");
+        v.load();
+      }
       self.root.dataset.state = "loading";
       var r = v.play();
       if (r && r.catch) {
         r.catch(function () {
+          if (self.root.dataset.state === "error") return;
           self.root.dataset.state = v.currentTime > 0 ? "paused" : "idle";
         });
       }
@@ -209,6 +222,7 @@
     });
     v.addEventListener("ended", function () {
       self.root.dataset.state = "ended";
+      self.now.textContent = self.total.textContent;
       self.setToggle(false);
       self.stopSampling();
       self.setZoom(false);
@@ -216,7 +230,7 @@
     v.addEventListener("loadedmetadata", function () {
       if (isFinite(v.duration) && v.duration > 0) {
         self.seek.max = v.duration;
-        self.total.textContent = fmt(v.duration);
+        self.total.textContent = fmtTotal(v.duration);
       }
     });
     v.addEventListener("timeupdate", function () {
@@ -228,10 +242,18 @@
       );
       self.updateSeekFill();
     });
-    v.addEventListener("error", function () {
+    // With <source> children a failed download fires "error" on the last
+    // <source>, not on the <video>, so listen to both.
+    var onError = function () {
       self.root.dataset.state = "error";
-      self.say("The video could not be loaded. Check your connection and try again.");
-    });
+      self.root.dataset.started = "false";
+      self.stopSampling();
+      self.setToggle(false);
+      self.say("The video could not be loaded. Check your connection and press play to try again.");
+    };
+    v.addEventListener("error", onError);
+    var sources = v.querySelectorAll("source");
+    if (sources.length) sources[sources.length - 1].addEventListener("error", onError);
 
     this.seek.addEventListener("input", function () {
       self.scrubbing = true;
@@ -276,13 +298,16 @@
     if (this.phoneBtn) {
       this.phoneBtn.addEventListener("click", function () {
         self.phoneUserSet = true;
-        self.setPhone(!self.phoneOn);
+        self.phoneUserChoice = !self.phoneOn;
+        self.setPhone(self.phoneUserChoice);
       });
       var narrow = function () {
         var isNarrow = self.root.clientWidth < 720;
+        if (self.root.dataset.narrow === (isNarrow ? "true" : "false")) return;
         self.root.dataset.narrow = isNarrow ? "true" : "false";
-        if (self.phoneUserSet) return;
-        self.setPhone(isNarrow);
+        // Wide players never zoom (the button is hidden there); narrow ones
+        // follow the visitor's last choice, or default to on.
+        self.setPhone(isNarrow ? (self.phoneUserSet ? self.phoneUserChoice : true) : false);
       };
       if ("ResizeObserver" in window) new ResizeObserver(narrow).observe(this.root);
       narrow();
@@ -337,6 +362,7 @@
     this.phoneOn = on;
     if (this.phoneBtn) this.phoneBtn.setAttribute("aria-pressed", on ? "true" : "false");
     this.root.dataset.phoneView = on ? "on" : "off";
+    if (!on) this.stopSampling();
     // A poster that is itself a phone frame can be framed before playback.
     var posterIsPhone = this.root.dataset.posterPhone === "true" && this.root.dataset.started !== "true";
     if (!on) this.setZoom(false);
@@ -379,6 +405,11 @@
       return;
     }
     var tick = function () {
+      if (!self.phoneOn) {
+        self.stopSampling();
+        self.setZoom(false);
+        return;
+      }
       try {
         self.setZoom(self.isPhoneSegment());
       } catch (e) {

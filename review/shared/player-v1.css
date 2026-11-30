@@ -1,0 +1,333 @@
+/*
+ * Boulevard Cosmos review prototypes: video player mechanics, version 1.
+ * Layout and behaviour only. Each review page skins the player through the
+ * custom properties below; colours, type and shape live in the page's own
+ * stylesheet. Frozen with player-v1.js: later versions get player-v2.css.
+ *
+ *   --player-bg        frame background (shows through transparent video)
+ *   --player-ink       control icons and time
+ *   --player-muted     secondary text in the bar
+ *   --player-accent    progress fill and focus ring
+ *   --player-track     unfilled seek/volume track
+ *   --player-bar-bg    control bar background
+ *   --player-radius    frame corner radius
+ *   --player-start-bg / --player-start-ink   the start button
+ */
+
+.player {
+  container-type: inline-size;
+  position: relative;
+  margin: 0;
+}
+
+.player__frame {
+  position: relative;
+  overflow: hidden;
+  /* Height is set explicitly (not aspect-ratio) so it can animate into the
+     taller phone framing and back. 0.5625 = 9 / 16, the files' true ratio. */
+  height: calc(100cqw * 0.5625);
+  border-radius: var(--player-radius, 0);
+  background: var(--player-bg, transparent);
+  transition: height 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.player__video {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  height: 100%;
+  width: auto;
+  max-width: none; /* must be free to exceed the frame in phone view */
+  aspect-ratio: 16 / 9;
+  transform: translateX(-50%);
+  object-fit: contain;
+  display: block;
+  background: transparent;
+  cursor: pointer;
+}
+
+/* Without the script the native controls are in charge: no custom chrome. */
+.player:not([data-enhanced]) .player__start,
+.player:not([data-enhanced]) .player__bar {
+  display: none;
+}
+.player:not([data-enhanced]) .player__video {
+  cursor: auto;
+}
+
+/* Star demo, phone view: the portrait recordings fill a column 25.3% of the
+   frame's width (x 717-1202 of 1920). At video height H that column is
+   0.45 H wide, so H = width / 0.45 makes it fill the frame. Capped to the
+   viewport so the controls stay reachable. */
+.player[data-zoom="phone"] .player__frame {
+  height: min(calc(100cqw / 0.45), 78svh);
+}
+
+/* ---------- start button ---------- */
+
+.player__start {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: max-content;
+  height: max-content;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75em;
+  padding: 0.9em 1.4em 0.9em 1em;
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+  color: var(--player-start-ink, #fff);
+  background: var(--player-start-bg, rgba(10, 20, 45, 0.82));
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+}
+.player__start:hover {
+  transform: scale(1.03);
+}
+.player__start-icon {
+  display: grid;
+  place-items: center;
+  width: 2.75em;
+  height: 2.75em;
+  border-radius: 50%;
+  background: currentColor;
+}
+.player__start-icon svg {
+  width: 1.2em;
+  height: 1.2em;
+  fill: var(--player-start-bg, #0a142d);
+  margin-left: 0.15em;
+}
+.player__start-text {
+  display: grid;
+  text-align: left;
+  line-height: 1.2;
+}
+.player[data-started="true"] .player__start {
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.96);
+}
+.player[data-state="loading"] .player__start-icon {
+  background: transparent;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  animation: player-spin 0.8s linear infinite;
+}
+.player[data-state="loading"] .player__start-icon svg {
+  display: none;
+}
+
+/* buffering after playback has started */
+.player[data-started="true"][data-state="loading"] .player__frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  border: 2px solid var(--player-accent, #fff);
+  border-right-color: transparent;
+  animation: player-spin 0.8s linear infinite;
+}
+
+@keyframes player-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---------- control bar (always below the picture) ---------- */
+
+.player__bar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.25rem;
+  color: var(--player-ink, currentColor);
+  background: var(--player-bar-bg, transparent);
+  font-variant-numeric: tabular-nums;
+}
+
+.player__btn {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-width: 2.75rem;
+  height: 2.75rem;
+  padding: 0 0.5rem;
+  border: 0;
+  border-radius: 999px;
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  font-size: 0.8125rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+.player__btn:hover {
+  background: color-mix(in srgb, currentColor 10%, transparent);
+}
+.player__btn[aria-pressed="true"] {
+  background: color-mix(in srgb, var(--player-accent, currentColor) 18%, transparent);
+}
+.player__icon {
+  width: 1.375rem;
+  height: 1.375rem;
+  fill: currentColor;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.player__toggle .player__icon {
+  stroke: none;
+}
+
+.player__time {
+  flex: none;
+  display: inline-flex;
+  gap: 0.3em;
+  font-size: 0.8125rem;
+  color: var(--player-muted, currentColor);
+  min-width: 6.5em;
+}
+.player__now {
+  color: var(--player-ink, currentColor);
+}
+
+.player__phone {
+  display: none;
+}
+.player[data-narrow="true"] .player__phone {
+  display: inline-flex;
+}
+
+/* range inputs */
+.player__seek,
+.player__volume {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 2.75rem;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.player__seek {
+  flex: 1 1 auto;
+  min-width: 4rem;
+  --fill: var(--player-progress, 0%);
+}
+.player__volume {
+  flex: 0 0 5.5rem;
+  --fill: var(--player-volume, 100%);
+}
+.player__seek::-webkit-slider-runnable-track,
+.player__volume::-webkit-slider-runnable-track {
+  height: 3px;
+  border-radius: 3px;
+  background: linear-gradient(
+    to right,
+    var(--player-accent, currentColor) var(--fill),
+    var(--player-track, rgba(127, 127, 127, 0.35)) var(--fill)
+  );
+}
+.player__seek::-moz-range-track,
+.player__volume::-moz-range-track {
+  height: 3px;
+  border-radius: 3px;
+  background: var(--player-track, rgba(127, 127, 127, 0.35));
+}
+.player__seek::-moz-range-progress,
+.player__volume::-moz-range-progress {
+  height: 3px;
+  border-radius: 3px;
+  background: var(--player-accent, currentColor);
+}
+.player__seek::-webkit-slider-thumb,
+.player__volume::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 13px;
+  height: 13px;
+  margin-top: -5px;
+  border-radius: 50%;
+  border: 0;
+  background: var(--player-ink, currentColor);
+}
+.player__seek::-moz-range-thumb,
+.player__volume::-moz-range-thumb {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  border: 0;
+  background: var(--player-ink, currentColor);
+}
+
+.player :focus-visible {
+  outline: 2px solid var(--player-accent, currentColor);
+  outline-offset: 2px;
+}
+
+.player__status:empty {
+  display: none;
+}
+
+@container (max-width: 560px) {
+  .player__volume,
+  .player__sep,
+  .player__total {
+    display: none;
+  }
+  .player__time {
+    min-width: 2.75em;
+  }
+  .player__btn-label {
+    display: none;
+  }
+}
+
+/* ---------- full screen ---------- */
+
+.player:fullscreen {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  background: var(--player-fullscreen-bg, #05070c);
+  color: #fff;
+  --player-ink: #fff;
+  --player-muted: rgba(255, 255, 255, 0.7);
+  --player-track: rgba(255, 255, 255, 0.28);
+  --player-bar-bg: transparent;
+}
+.player:fullscreen .player__frame,
+.player:fullscreen[data-zoom="phone"] .player__frame {
+  flex: 1 1 auto;
+  height: auto;
+  border-radius: 0;
+}
+.player:fullscreen .player__video {
+  left: 0;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  transform: none;
+}
+.player:fullscreen .player__bar {
+  padding: 0.75rem 1.25rem 1rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .player__frame,
+  .player__start {
+    transition: none;
+  }
+  .player[data-state="loading"] .player__start-icon,
+  .player[data-started="true"][data-state="loading"] .player__frame::after {
+    animation-duration: 2.4s;
+  }
+}

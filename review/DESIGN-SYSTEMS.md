@@ -18,6 +18,9 @@ Three independent homepage prototypes for CEO review. Each lives in its own fold
   player changes gets `player-v2.*` rather than editing v1.
 - Every review page carries `<meta name="robots" content="noindex, nofollow">`. The site has no
   sitemap or robots.txt today, so there is nothing to exclude them from.
+- Exception, approved before publication: the QA bug fixes (shared player, A v1 header, C v1 and
+  C v2 sticky bar) and the small-screen section menus in A v1, B v1 and C v1 were made in place,
+  because none of these versions had been published yet.
 - Unlisted is not private. These pages hold only public company information and demonstration data.
 
 ## Shared, verified media
@@ -101,7 +104,9 @@ demo plays on a lit porcelain stage whose colonnade shows through the video's tr
 - **Grid:** 12 columns on a 1176 px measure, 24 px gutters (16 px on mobile). Asymmetric spans
   (8 + 4, 6 + 5, 7 + 5). Sections use `clamp(5rem → 9.5rem)` of vertical space.
 - **Navigation:** sticky porcelain bar with a hairline rule, logo and expanded wordmark at left,
-  quiet links, square navy "Request a demo". On mobile, the logo, wordmark and button.
+  quiet links, square navy "Request a demo". Under 1024 px the links give way to a "Menu" button
+  that opens a porcelain panel of sections plus the demo button and email; under 560 px the bar
+  shows only the logo, wordmark and Menu.
 - **Hero:** typographic only. The headline is left-aligned, with a ruled index (Star, Garry, HR
   consultancy) at the right. The logo's orbit is drawn across the bottom once on load, ending at the
   gold star point.
@@ -130,7 +135,9 @@ a committed cobalt panel, and Star is shown doing real tasks taken from the demo
 - **Grid:** 12 columns on a 1200 px measure, 24 px gutters; single column under 760 px.
 - **Shape:** 32 px panels, 18–28 px media and cards, pill buttons and tabs.
 - **Navigation:** full-width bar that becomes a floating, blurred white pill after 80 px of scroll.
-  Links get a sky-blue hover pill.
+  Links get a sky-blue hover pill. Up to 1080 px a pill-shaped "Menu" button opens a rounded white
+  card under the bar with the sections, demo button and email; under 560 px the demo button moves
+  into that card.
 - **Hero:** a condensed headline at left with its supporting paragraph and two pill actions at right,
   leading straight into the cobalt film panel.
 - **Company film:** a cobalt panel with diagonal stripes that echo the film's own graphics. It tilts
@@ -163,7 +170,8 @@ margin notes, a sticky "three disciplines" spread, and the demo presented as a c
 - **Grid:** 12 columns on a 1240 px measure, 28 px gutters (18 px on mobile). Asymmetric spans: 3 + 9
   opening, 8 + 4 cover, 4 + 8 essay, 7 + 5 sticky spread and Star.
 - **Navigation:** a slim sticky bar (logo, section names, "Contact") above a non-sticky masthead and a
-  double rule carrying the logo's own tagline.
+  double rule carrying the logo's own tagline. On phones (760 px and under) a gold-underlined
+  "Contents" button opens the same table-of-contents panel as C v2.
 - **Hero:** masthead wordmark ("Boulevard" left, "Cosmos" right), then the statement set across nine
   columns with a short aside in the margin.
 - **Company film:** a navy cover. The film bleeds to the left edge of the window and is never

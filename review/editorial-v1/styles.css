@@ -178,6 +178,90 @@ a {
   color: var(--navy);
 }
 
+/* Contents button and panel (phones only, where the section links are hidden):
+   a table of contents with the contact details, as in editorial-v2. */
+.masthead__menu {
+  display: none;
+  min-height: 2.75rem;
+  padding: 0 0.25rem;
+  border: 0;
+  border-bottom: 2px solid var(--gold);
+  background: transparent;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 640;
+  color: var(--navy);
+  cursor: pointer;
+}
+.masthead__menu-close,
+.masthead__menu[aria-expanded="true"] .masthead__menu-open {
+  display: none;
+}
+.masthead__menu[aria-expanded="true"] .masthead__menu-close {
+  display: inline;
+}
+.contents-panel {
+  position: fixed;
+  top: 68px;
+  left: 0;
+  right: 0;
+  z-index: 49;
+  max-height: calc(100svh - 68px);
+  overflow-y: auto;
+  padding: 1.5rem var(--inline-vw) 2rem;
+  background: var(--paper);
+  border-bottom: 1px solid var(--ink);
+  box-shadow: 0 30px 60px -30px rgba(17, 26, 46, 0.35);
+}
+.contents-panel[hidden] {
+  display: none;
+}
+.contents-panel__list {
+  list-style: none;
+  padding: 0;
+  display: grid;
+}
+.contents-panel__list a {
+  display: grid;
+  gap: 0.1rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--rule);
+  text-decoration: none;
+}
+.contents-panel__list strong {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: 1.75rem;
+  line-height: 1.1;
+  color: var(--navy);
+}
+.contents-panel__list span {
+  font-size: 0.9375rem;
+  color: var(--grey);
+}
+.contents-panel__contact {
+  margin-top: 1.5rem;
+  display: grid;
+  justify-items: start;
+  gap: 1rem;
+}
+.contents-panel__mail {
+  font-family: var(--display);
+  font-size: 1.375rem;
+  color: var(--navy);
+  text-decoration-thickness: 2px;
+}
+.contents-panel__demo {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3rem;
+  padding: 0 1.5rem;
+  background: var(--navy);
+  color: var(--on-navy);
+  font-weight: 640;
+  text-decoration: none;
+}
+
 .masthead__word {
   margin-top: clamp(2rem, 1rem + 3vw, 3.5rem);
   font-family: var(--display);
@@ -940,6 +1024,10 @@ html[data-video-alpha="no"] .player--star .player__video {
   }
   .masthead__nav {
     display: none;
+  }
+  .masthead__menu {
+    display: inline-flex;
+    align-items: center;
   }
   .masthead__rule {
     flex-direction: column;

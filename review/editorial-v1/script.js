@@ -44,3 +44,40 @@
   window.addEventListener("resize", update);
   update();
 })();
+
+/* Contents panel (phones): Escape, a link or a click outside closes it, and
+ * focus returns to the button. Same behaviour as editorial-v2. */
+(function () {
+  "use strict";
+  var btn = document.querySelector("[data-menu]");
+  var panel = document.querySelector("[data-menu-panel]");
+  if (!btn || !panel) return;
+  var open = function (on, returnFocus) {
+    btn.setAttribute("aria-expanded", on ? "true" : "false");
+    panel.hidden = !on;
+    if (on) {
+      var first = panel.querySelector("a");
+      if (first) first.focus();
+    } else if (returnFocus) {
+      btn.focus();
+    }
+  };
+  btn.addEventListener("click", function () {
+    open(btn.getAttribute("aria-expanded") !== "true", true);
+  });
+  panel.addEventListener("click", function (e) {
+    if (e.target.closest("a")) open(false, false);
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && !panel.hidden) open(false, true);
+  });
+  document.addEventListener("click", function (e) {
+    if (!panel.hidden && !panel.contains(e.target) && !btn.contains(e.target)) open(false, false);
+  });
+  // The panel only exists for phones; close it if the window widens.
+  var mq = window.matchMedia("(min-width: 761px)");
+  var onChange = function () {
+    if (mq.matches && !panel.hidden) open(false, false);
+  };
+  if (mq.addEventListener) mq.addEventListener("change", onChange);
+})();

@@ -41,7 +41,26 @@
           <a href="#contact">Contact</a>
         </nav>
         <a class="button button--navy masthead__cta" href="https://tally.so/r/MeVgPX" target="_blank" rel="noopener noreferrer">Request a demo</a>
+        <button class="masthead__menu" type="button" aria-expanded="false" aria-controls="menu" data-menu>
+          <span class="masthead__menu-lines" aria-hidden="true"></span>
+          <span>Menu</span>
+        </button>
       </div>
+      <!-- Section menu for tablets and phones, where the nav row is hidden. -->
+      <nav class="menu" id="menu" aria-label="Menu" hidden data-menu-panel>
+        <ul class="menu__list">
+          <li><a href="#vision">Vision</a></li>
+          <li><a href="#company">Company</a></li>
+          <li><a href="#star">Star</a></li>
+          <li><a href="#demo">Demo</a></li>
+          <li><a href="#trust">Trust</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="menu__contact">
+          <a class="button button--navy" href="https://tally.so/r/MeVgPX" target="_blank" rel="noopener noreferrer">Request a demo</a>
+          <a class="menu__mail" href="mailto:admin@boulevardcosmos.com">admin@boulevardcosmos.com</a>
+        </div>
+      </nav>
     </header>
 
     <main id="main">
@@ -307,5 +326,6 @@
     </footer>
 
     <script src="../shared/player-v1.js" defer></script>
+    <script src="script.js" defer></script>
   </body>
 </html>

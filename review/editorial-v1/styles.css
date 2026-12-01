@@ -39,7 +39,10 @@
   --margin: clamp(20px, 5vw, 72px);
   --inline: max(var(--margin), calc((100% - var(--content)) / 2));
   /* same measure, but resolvable inside nested boxes (bleeds, the sticky bar) */
-  --inline-vw: max(var(--margin), calc((100vw - var(--content)) / 2));
+  /* QA fix: 100vw includes a classic (Windows-style) scrollbar, so the film's
+     left bleed overshot the window edge by half its width; script.js sets
+     --scrollbar to the real width (0 where scrollbars overlay the page). */
+  --inline-vw: max(var(--margin), calc((100vw - var(--scrollbar, 0px) - var(--content)) / 2));
   --gutter: 28px;
   --section: clamp(5rem, 3rem + 7vw, 10rem);
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
@@ -592,22 +595,30 @@ a {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  opacity: 0.38;
-  transition: opacity 0.4s ease;
-}
-.disciplines__list li.is-active {
-  opacity: 1;
 }
 .disciplines__list h3 {
   font-family: var(--display);
   font-weight: 400;
   font-size: clamp(1.75rem, 1.3rem + 1.3vw, 2.5rem);
   line-height: 1.05;
+  transition: color 0.4s ease;
 }
 .disciplines__list p {
   margin-top: 0.9rem;
   color: var(--grey);
   max-width: 30rem;
+  transition: color 0.4s ease;
+}
+/* QA fix (contrast): inactive items were dimmed to 38% opacity, putting their
+   text at 1.8-2.4:1. They are now dimmed through colour and stay above WCAG AA
+   (heading 6.0:1, text 4.8:1). Desktop only; phones show every item in full. */
+@media (min-width: 761px) {
+  .disciplines__list li:not(.is-active) h3 {
+    color: var(--grey);
+  }
+  .disciplines__list li:not(.is-active) p {
+    color: color-mix(in srgb, var(--grey) 90%, var(--paper));
+  }
 }
 
 /* ---------- Star feature ---------- */
@@ -1012,6 +1023,14 @@ html[data-video-alpha="no"] .player--star .player__video {
   }
 }
 
+/* QA fix: below about 333px the wordmark's minimum size was wider than the
+   column and ran 13px into the right margin; size it to the column instead. */
+@media (max-width: 333px) {
+  .masthead__word {
+    font-size: calc((100vw - 2 * var(--margin)) / 4.4);
+  }
+}
+
 @media (max-width: 760px) {
   :root {
     --gutter: 18px;
@@ -1072,7 +1091,9 @@ html[data-video-alpha="no"] .player--star .player__video {
     scroll-behavior: auto;
   }
   .disciplines__word,
-  .disciplines__list li {
+  .disciplines__list li,
+  .disciplines__list h3,
+  .disciplines__list p {
     transition: none;
   }
 }

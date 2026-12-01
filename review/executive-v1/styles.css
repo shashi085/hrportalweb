@@ -720,6 +720,9 @@ a {
 .garry {
   grid-column: 8 / span 5;
   position: relative;
+  /* QA fix: without its own stacking context the z-index:-1 contact shadow
+     below was painted behind the section background and never showed. */
+  isolation: isolate;
 }
 .garry img {
   width: 100%;

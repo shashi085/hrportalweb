@@ -42,11 +42,18 @@ until someone presses play (`preload="none"`), and only one video plays at a tim
 - Native `controls` stay in the markup as a fallback; the script replaces them with a styled bar
   **below** the picture (play/pause, time, seek, mute, volume, full screen), so no control covers the
   intro's burned-in captions. Keyboard: K toggles, M mutes, F full screen, arrows seek on the slider.
+  After clicking the picture, Space plays/pauses and the arrow keys jump 5 s. Shortcuts are ignored
+  while Cmd, Ctrl or Alt is held, so browser shortcuts such as Cmd/Ctrl+F still work.
+- On players under 400 px wide (phones) the seek bar takes its own full-width row above the
+  buttons, so every control fits down to a 320 px screen. The start button never grows wider than
+  the player; its label wraps instead.
 - No autoplay, and audio only on a click. Reduced motion is respected.
 - Aspect ratios are preserved; nothing is stretched or cropped.
 - Star demo "Phone view" (on players narrower than 720 px): while the transparent margins are
   showing, the frame zooms onto the phone column; the slides always show in full. The player reads a
-  32×18 copy of the frame to decide, so it only ever crops empty margin.
+  32×18 copy of the frame to decide, so it only ever crops empty margin. It is offered only where
+  zooming actually enlarges the phone column, so not on landscape phones, and it re-checks the
+  framing when the video is paused and then toggled or seeked.
 - If the browser draws VP9 alpha as black, `html[data-video-alpha="no"]` switches each Star stage to
   a deliberate dark frame.
 

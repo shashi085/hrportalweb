@@ -83,3 +83,17 @@
   };
   if (mq.addEventListener) mq.addEventListener("change", onChange);
 })();
+
+/* Scrollbar width for the full-bleed film (see --inline-vw in styles.css). */
+(function () {
+  "use strict";
+  var root = document.documentElement;
+  var set = function () {
+    root.style.setProperty("--scrollbar", Math.max(0, window.innerWidth - root.clientWidth) + "px");
+  };
+  set();
+  window.addEventListener("resize", set);
+  window.addEventListener("load", set);
+  // a scrollbar that appears later (content growing) narrows <html> without a resize event
+  if ("ResizeObserver" in window) new ResizeObserver(set).observe(root);
+})();

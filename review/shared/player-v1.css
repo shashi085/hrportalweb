@@ -61,6 +61,8 @@
    viewport so the controls stay reachable. */
 .player[data-zoom="phone"] .player__frame {
   height: min(calc(100cqw / 0.45), 78svh);
+  /* QA fix: never shorter than the normal 16:9 frame (landscape phones). */
+  height: max(calc(100cqw * 0.5625), min(calc(100cqw / 0.45), 78svh));
 }
 
 /* ---------- start button ---------- */
@@ -70,6 +72,8 @@
   inset: 0;
   margin: auto;
   width: max-content;
+  /* QA fix: on narrow phones the label was cut off; it now wraps instead. */
+  max-width: calc(100% - 1.5rem);
   height: max-content;
   display: inline-flex;
   align-items: center;
@@ -86,6 +90,7 @@
   transform: scale(1.03);
 }
 .player__start-icon {
+  flex: none;
   display: grid;
   place-items: center;
   width: 2.75em;
@@ -287,6 +292,26 @@
   }
   .player__btn-label {
     display: none;
+  }
+}
+
+/* QA fix: on phones up to about 400px wide the Star bar (play, time, seek, mute,
+   phone view, full screen) needed 326px and ran past the player, widening the
+   page or pushing the full-screen button off-screen. The seek bar now takes its
+   own full-width row above the buttons. */
+@container (max-width: 400px) {
+  .player__bar {
+    flex-wrap: wrap;
+    column-gap: 0.375rem;
+    row-gap: 0;
+  }
+  .player__seek {
+    order: -1;
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+  .player__time {
+    margin-right: auto;
   }
 }
 

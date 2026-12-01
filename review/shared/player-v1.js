@@ -197,7 +197,10 @@
       }
     };
     var toggle = function () {
-      if (v.paused || v.ended) play();
+      // After a failed load the element still reports paused === false, so
+      // without the error check the first press only "paused" it and the
+      // visitor had to press play twice to retry.
+      if (v.paused || v.ended || self.root.dataset.state === "error") play();
       else v.pause();
     };
     this.toggle = toggle;
@@ -302,7 +305,12 @@
         self.setPhone(self.phoneUserChoice);
       });
       var narrow = function () {
-        var isNarrow = self.root.clientWidth < 720;
+        // Phone view only where zooming actually enlarges the phone column.
+        // On a landscape phone the zoom height is capped by the short screen
+        // and came out smaller than the normal 16:9 frame, shrinking the video.
+        var w = self.root.clientWidth;
+        var zoomH = Math.min(w / 0.45, window.innerHeight * 0.78);
+        var isNarrow = w < 720 && zoomH > w * 0.5625 * 1.2;
         if (self.root.dataset.narrow === (isNarrow ? "true" : "false")) return;
         self.root.dataset.narrow = isNarrow ? "true" : "false";
         // Wide players never zoom (the button is hidden there); narrow ones
@@ -310,22 +318,36 @@
         self.setPhone(isNarrow ? (self.phoneUserSet ? self.phoneUserChoice : true) : false);
       };
       if ("ResizeObserver" in window) new ResizeObserver(narrow).observe(this.root);
+      window.addEventListener("resize", narrow); // height-only changes (rotation)
       narrow();
+      // While paused, re-check the framing once when the picture changes.
+      var resample = function () {
+        if (v.paused) self.sampleNow();
+      };
+      v.addEventListener("seeked", resample);
+      v.addEventListener("loadeddata", resample);
     }
 
     this.root.addEventListener("keydown", function (e) {
+      // Leave browser and system shortcuts (Cmd/Ctrl+F, Cmd+M ...) alone.
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
       if (e.target.tagName === "INPUT" && (e.key === " " || e.key.indexOf("Arrow") === 0)) return;
       var k = e.key.toLowerCase();
-      if (k === "k" || (k === " " && e.target === self.root)) {
+      // Clicking the picture focuses the video, so it counts as the player
+      // surface for Space and the arrow keys (the figure itself isn't focusable).
+      var surface = e.target === self.root || e.target === v;
+      if (k === "k" || (k === " " && surface)) {
         e.preventDefault();
         toggle();
       } else if (k === "m") {
         v.muted = !v.muted;
       } else if (k === "f") {
         self.fullscreen();
-      } else if (k === "arrowright" && e.target === self.root) {
+      } else if (k === "arrowright" && surface) {
+        e.preventDefault();
         v.currentTime = Math.min((v.duration || self.knownDuration), v.currentTime + 5);
-      } else if (k === "arrowleft" && e.target === self.root) {
+      } else if (k === "arrowleft" && surface) {
+        e.preventDefault();
         v.currentTime = Math.max(0, v.currentTime - 5);
       }
     });
@@ -369,6 +391,23 @@
     else if (posterIsPhone) this.setZoom(true);
     else if (this.sampleBroken && this.root.dataset.started === "true") this.setZoom(true);
     if (on && !this.video.paused) this.startSampling();
+    else if (on) this.sampleNow(); // toggled on while paused
+  };
+
+  // One framing check for a paused video (after a toggle or a seek); the
+  // interval sampler only runs during playback.
+  Player.prototype.sampleNow = function () {
+    if (!this.phoneOn || this.root.dataset.started !== "true" || this.video.readyState < 2) return;
+    if (this.sampleBroken) {
+      this.setZoom(true);
+      return;
+    }
+    try {
+      this.setZoom(this.isPhoneSegment());
+    } catch (e) {
+      this.sampleBroken = true;
+      this.setZoom(true);
+    }
   };
 
   Player.prototype.setZoom = function (z) {

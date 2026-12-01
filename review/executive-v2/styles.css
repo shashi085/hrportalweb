@@ -1130,6 +1130,14 @@ html[data-video-alpha="no"] .player--star .player__video {
   }
 }
 
+/* QA fix: between 761 and 900px the gold star on the orbit ran 1-2px past the
+   right edge of the screen. A few pixels more side margin keeps it whole. */
+@media (min-width: 761px) and (max-width: 900px) {
+  .film {
+    padding-inline: max(var(--inline), calc(2.1vw + 28px));
+  }
+}
+
 @media (max-width: 760px) {
   :root {
     --gutter: 16px;

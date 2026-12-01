@@ -31,6 +31,9 @@
         if (panel) panel.hidden = !on;
       });
       if (focus) tab.focus();
+      // QA fix: on narrow screens the tab row scrolls sideways; focus alone
+      // did not always bring a keyboard-selected tab into view.
+      if (tab.scrollIntoView) tab.scrollIntoView({ block: "nearest", inline: "nearest" });
     };
     tabs.forEach(function (tab, i) {
       tab.addEventListener("click", function () {

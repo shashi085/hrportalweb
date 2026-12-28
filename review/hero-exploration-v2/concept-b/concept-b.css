@@ -1,0 +1,99 @@
+/* Revised Concept B — Human Expertise Meets AI
+ * Pairs Noguchi-inspired matte organic sage sculpture + stepped powder-blue architectural
+ * planes on a travertine plinth with an uncropped, exact-aspect-ratio (484x1080) Star screen
+ * resting naturally on the open right third of the plinth.
+ */
+
+.sculpture-stage-b {
+  width: 100%;
+  max-width: 620px;
+}
+
+.sculpture-stage-b__canvas {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  background: var(--pearl);
+  border: 1px solid rgba(26, 45, 62, 0.08);
+  box-shadow: 0 24px 48px -34px rgba(15, 23, 34, 0.24), 0 2px 6px rgba(15, 23, 34, 0.04);
+}
+
+.sculpture-stage-b__art {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Native 484x1080 (ratio 0.4481) uncropped Star screen placed cleanly on the open right plinth */
+.sculpture-stage-b__star {
+  position: absolute;
+  right: 7.5%;
+  bottom: 10%;
+  top: 7%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sculpture-stage-b__star .star-product-image {
+  height: 100%;
+  width: auto;
+  max-width: none;
+  border: 0;
+  border-radius: 13px;
+  box-shadow: 0 0 0 1px rgba(26, 45, 62, 0.14), 0 22px 42px -18px rgba(15, 23, 34, 0.34), 0 2px 6px rgba(15, 23, 34, 0.08);
+  background: var(--white);
+}
+
+.sculpture-stage-b__legend {
+  margin-top: 0.7rem;
+  padding: 0 0.25rem;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.8125rem;
+  font-weight: 540;
+  color: var(--pine);
+}
+
+.sculpture-stage-b__legend span:last-child {
+  color: var(--deep-slate);
+  text-align: right;
+}
+
+@media (max-width: 1023px) {
+  .sculpture-stage-b__canvas {
+    border-radius: 16px;
+  }
+  .sculpture-stage-b__star {
+    right: 6%;
+    top: 6%;
+    bottom: 9%;
+  }
+  .sculpture-stage-b__star .star-product-image {
+    border-radius: 10px;
+  }
+  .sculpture-stage-b__legend {
+    font-size: 0.75rem;
+  }
+}
+
+@media (max-width: 767px) {
+  /* Mobile composition: sculpture stage stays full-width with uncropped native Star screen clearly readable beside it */
+  .sculpture-stage-b__canvas {
+    border-radius: 15px;
+    padding-bottom: 0;
+  }
+  .sculpture-stage-b__star {
+    right: 5%;
+    top: 5.5%;
+    bottom: 8.5%;
+  }
+  .sculpture-stage-b__star .star-product-image {
+    border-radius: 9px;
+  }
+  .sculpture-stage-b__legend {
+    margin-top: 0.55rem;
+    font-size: 0.75rem;
+  }
+}

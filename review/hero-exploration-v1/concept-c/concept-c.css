@@ -1,0 +1,231 @@
+/* Concept C — A Visual Workplace Story
+ * ~50% Authentic Star policy interaction, ~30% Quiet architectural workplace
+ * demand ledger, ~20% Grounded human HR expertise band on Soft Sage.
+ */
+
+.story-stage {
+  width: 100%;
+  max-width: 600px;
+  display: grid;
+  grid-template-columns: minmax(0, 0.84fr) minmax(0, 1.16fr);
+  column-gap: clamp(1rem, 1.8vw, 1.5rem);
+  align-items: stretch;
+  padding: clamp(14px, 1.6vw, 20px);
+  border-radius: 22px;
+  background: var(--nordic-ice);
+  border: 1px solid rgba(26, 45, 62, 0.08);
+}
+
+/* Left contextual rail: quiet architectural ledger + Soft Sage human anchor */
+.story-rail {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.story-demands {
+  list-style: none;
+  padding: 0.35rem 0.25rem 0;
+  display: grid;
+  gap: 0;
+}
+
+.story-demands li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  padding: 0.72rem 0;
+  border-bottom: 1px solid rgba(26, 45, 62, 0.11);
+}
+.story-demands li:first-child {
+  padding-top: 0.25rem;
+}
+.story-demands li:last-child {
+  border-bottom: 0;
+  padding-bottom: 0.25rem;
+}
+
+.story-icon {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  fill: none;
+  stroke: var(--deep-slate);
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.story-demands strong {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+.story-demands span {
+  display: block;
+  margin-top: 0.1rem;
+  font-size: 0.78125rem;
+  line-height: 1.35;
+  color: var(--slate);
+}
+
+/* Grounded human HR expertise band (~20% visual emphasis) */
+.story-human {
+  display: flex;
+  align-items: center;
+  gap: 0.68rem;
+  padding: 0.7rem 0.78rem;
+  border-radius: 13px;
+  background: var(--natural-sage);
+  border: 1px solid rgba(61, 97, 82, 0.18);
+}
+
+.story-human__img {
+  flex: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 50% 18%;
+  border: 1.5px solid var(--white);
+}
+
+.story-human strong {
+  display: block;
+  font-size: 0.84375rem;
+  font-weight: 620;
+  line-height: 1.24;
+  color: var(--ink);
+}
+
+.story-human span {
+  display: block;
+  margin-top: 0.08rem;
+  font-size: 0.75rem;
+  line-height: 1.3;
+  color: var(--pine);
+}
+
+/* Central Focal Star Policy Conversation (~50% visual emphasis) */
+.story-star {
+  background: var(--white);
+  padding: 7px 7px 9px;
+  border-radius: 16px;
+  border: 1px solid rgba(26, 45, 62, 0.1);
+  box-shadow: 0 22px 44px -24px rgba(15, 23, 34, 0.26), 0 2px 6px rgba(15, 23, 34, 0.04);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.story-star__screen {
+  border-radius: 11px;
+  overflow: hidden;
+  background: #f5f7f9;
+}
+
+.story-star__screen img {
+  width: 100%;
+  height: auto;
+}
+
+.story-star__cap {
+  margin-top: 0.5rem;
+  text-align: center;
+  font-size: 0.75rem;
+  font-weight: 560;
+  color: var(--slate);
+}
+
+@media (max-width: 1023px) {
+  .story-stage {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    column-gap: 0.85rem;
+    padding: 12px;
+    border-radius: 18px;
+  }
+  .story-demands li {
+    padding: 0.5rem 0;
+    gap: 0.45rem;
+  }
+  .story-demands strong {
+    font-size: 0.78125rem;
+  }
+  .story-demands span {
+    font-size: 0.7rem;
+  }
+  .story-human {
+    padding: 0.5rem 0.6rem;
+    gap: 0.5rem;
+  }
+  .story-human__img {
+    width: 32px;
+    height: 32px;
+  }
+  .story-human strong {
+    font-size: 0.75rem;
+  }
+  .story-human span {
+    font-size: 0.68rem;
+  }
+}
+
+@media (max-width: 767px) {
+  /* Compact mobile storytelling: legible Star policy chat + crisp demand strip + human anchor */
+  .story-stage {
+    grid-template-columns: 1fr;
+    row-gap: 0.6rem;
+    padding: 10px;
+    border-radius: 16px;
+  }
+  .story-star {
+    order: -1;
+    max-width: 246px;
+    margin: 0 auto;
+    width: 100%;
+    padding: 5px 5px 7px;
+  }
+  .story-rail {
+    gap: 0.5rem;
+  }
+  .story-demands {
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 0.4rem;
+  }
+  .story-demands li {
+    flex-direction: column;
+    gap: 0.22rem;
+    padding: 0.45rem 0.5rem;
+    border: 1px solid rgba(26, 45, 62, 0.08);
+    border-radius: 9px;
+    background: color-mix(in srgb, var(--nordic-snow) 85%, transparent);
+  }
+  .story-demands li:first-child,
+  .story-demands li:last-child {
+    padding: 0.45rem 0.5rem;
+    border-bottom: 1px solid rgba(26, 45, 62, 0.08);
+  }
+  .story-icon {
+    width: 14px;
+    height: 14px;
+    margin-top: 0;
+  }
+  .story-demands strong {
+    font-size: 0.72rem;
+    line-height: 1.18;
+  }
+  .story-demands span {
+    display: none;
+  }
+  .story-human {
+    padding: 0.48rem 0.65rem;
+  }
+}

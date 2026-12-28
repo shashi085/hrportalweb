@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="googlebot" content="noindex, nofollow" />
+    <title>Hero Exploration v1 — Boulevard Cosmos</title>
+    <link rel="icon" type="image/png" sizes="32x32" href="../../assets/brand/Logo-round-32w.png" />
+    <link rel="preload" href="../nordic-executive-v1/fonts/manrope-latin-wght.woff2" as="font" type="font/woff2" crossorigin />
+    <style>
+      @font-face {
+        font-family: "Manrope";
+        src: url("../nordic-executive-v1/fonts/manrope-latin-wght.woff2") format("woff2");
+        font-weight: 300 800;
+        font-style: normal;
+        font-display: swap;
+      }
+      :root {
+        --snow: #f8fafc;
+        --mist: #edf3f7;
+        --ice: #dce8f0;
+        --sage: #e7eee4;
+        --ink: #1a2d3e;
+        --slate: #3f586e;
+        --deep: #30485c;
+        --pine: #3d6152;
+        --line: rgba(26, 45, 62, 0.12);
+        --white: #ffffff;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: "Manrope", ui-sans-serif, system-ui, -apple-system, sans-serif;
+        color: var(--ink);
+        background: var(--snow);
+        -webkit-font-smoothing: antialiased;
+      }
+      .top {
+        padding: 1.5rem clamp(20px, 4vw, 56px);
+        background: var(--white);
+        border-bottom: 1px solid var(--line);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem 2rem;
+      }
+      .top__brand {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+      }
+      .top__brand img { height: 34px; width: auto; display: block; }
+      .top h1 { margin: 0; font-size: 1.25rem; font-weight: 600; letter-spacing: -0.015em; }
+      .top p { margin: 0.15rem 0 0; font-size: 0.875rem; color: var(--slate); }
+      .controls {
+        padding: 1rem clamp(20px, 4vw, 56px);
+        background: var(--mist);
+        border-bottom: 1px solid var(--line);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem 1.5rem;
+      }
+      .tabs, .vp-btns {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.45rem;
+      }
+      .tab, .vp-btn {
+        min-height: 40px;
+        padding: 0 0.95rem;
+        border-radius: 8px;
+        border: 1px solid rgba(48, 72, 92, 0.24);
+        background: var(--white);
+        color: var(--slate);
+        font: inherit;
+        font-size: 0.875rem;
+        font-weight: 580;
+        cursor: pointer;
+      }
+      .tab[aria-pressed="true"], .vp-btn[aria-pressed="true"] {
+        background: var(--deep);
+        border-color: var(--deep);
+        color: var(--snow);
+      }
+      .cards {
+        padding: 1.25rem clamp(20px, 4vw, 56px);
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 0.85rem;
+      }
+      .card {
+        padding: 0.95rem 1.05rem;
+        border-radius: 12px;
+        background: var(--white);
+        border: 1px solid var(--line);
+        display: grid;
+        gap: 0.35rem;
+        align-content: start;
+      }
+      .card.is-active {
+        border-color: var(--deep);
+        background: var(--mist);
+      }
+      .card strong { font-size: 0.9375rem; font-weight: 620; }
+      .card p { margin: 0; font-size: 0.8125rem; line-height: 1.48; color: var(--slate); }
+      .card a {
+        margin-top: 0.25rem;
+        font-size: 0.8125rem;
+        font-weight: 600;
+        color: var(--deep);
+        text-decoration-thickness: 1px;
+        text-underline-offset: 0.25em;
+      }
+      .stage-wrap {
+        padding: 0 clamp(20px, 4vw, 56px) 2.5rem;
+        display: flex;
+        justify-content: center;
+      }
+      .frame-shell {
+        width: 100%;
+        max-width: 1440px;
+        background: var(--white);
+        border: 1px solid rgba(26, 45, 62, 0.16);
+        border-radius: 14px;
+        overflow: hidden;
+        box-shadow: 0 22px 48px -28px rgba(15, 23, 34, 0.25);
+        transition: max-width 0.25s ease;
+      }
+      .frame-bar {
+        padding: 0.6rem 1rem;
+        background: var(--ice);
+        border-bottom: 1px solid var(--line);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        font-size: 0.8125rem;
+        color: var(--deep);
+        font-weight: 580;
+      }
+      .frame-bar a { color: var(--ink); font-weight: 620; }
+      iframe {
+        display: block;
+        width: 100%;
+        height: 760px;
+        border: 0;
+        background: var(--snow);
+      }
+      @media (max-width: 1023px) {
+        .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      }
+      @media (max-width: 639px) {
+        .cards { grid-template-columns: 1fr; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="top">
+      <div class="top__brand">
+        <img src="../../assets/brand/logo-transparent-round-144w.png" alt="" width="51" height="34" />
+        <div>
+          <h1>Visual-First Hero Design Exploration</h1>
+          <p>Fixed copy across all three concepts · Compare purely on visual storytelling &amp; composition</p>
+        </div>
+      </div>
+    </header>
+
+    <div class="controls">
+      <div class="tabs" role="group" aria-label="Select hero version">
+        <button class="tab" type="button" aria-pressed="false" data-src="../nordic-executive-v1/index.html" data-key="v1" data-label="Baseline — Nordic Executive v1">Baseline (v1)</button>
+        <button class="tab" type="button" aria-pressed="true" data-src="concept-a/index.html" data-key="a" data-label="Concept A — HR Complexity to Clarity">Concept A</button>
+        <button class="tab" type="button" aria-pressed="false" data-src="concept-b/index.html" data-key="b" data-label="Concept B — Human Expertise Meets AI">Concept B</button>
+        <button class="tab" type="button" aria-pressed="false" data-src="concept-c/index.html" data-key="c" data-label="Concept C — A Visual Workplace Story">Concept C</button>
+      </div>
+      <div class="vp-btns" role="group" aria-label="Preview viewport width">
+        <button class="vp-btn" type="button" aria-pressed="true" data-width="1440px" data-height="760px">Desktop (1440)</button>
+        <button class="vp-btn" type="button" aria-pressed="false" data-width="768px" data-height="760px">Tablet (768)</button>
+        <button class="vp-btn" type="button" aria-pressed="false" data-width="390px" data-height="800px">Mobile (390)</button>
+        <button class="vp-btn" type="button" aria-pressed="false" data-width="320px" data-height="760px">Narrow (320)</button>
+      </div>
+    </div>
+
+    <section class="cards" aria-label="Concept summaries">
+      <article class="card" data-card="v1">
+        <strong>Baseline · Nordic Executive v1</strong>
+        <p>Current reference hero with single "HR Admin (Crissknot)" home screen plinth.</p>
+        <a href="../nordic-executive-v1/index.html" target="_blank" rel="noopener">Open standalone ↗</a>
+      </article>
+      <article class="card is-active" data-card="a">
+        <strong>Concept A · Complexity to Clarity</strong>
+        <p>Scattered everyday HR slips resolving into aligned Star leave preview + Human HR advisory.</p>
+        <a href="concept-a/index.html" target="_blank" rel="noopener">Open standalone ↗</a>
+      </article>
+      <article class="card" data-card="b">
+        <strong>Concept B · Human Expertise Meets AI</strong>
+        <p>Editorial portrait of founder Venenza Subramaniam interlocked with authentic Star policy chat.</p>
+        <a href="concept-b/index.html" target="_blank" rel="noopener">Open standalone ↗</a>
+      </article>
+      <article class="card" data-card="c">
+        <strong>Concept C · A Visual Workplace Story</strong>
+        <p>Prominent Star policy-cited conversation grounded by quiet demand ledger &amp; human advisory.</p>
+        <a href="concept-c/index.html" target="_blank" rel="noopener">Open standalone ↗</a>
+      </article>
+    </section>
+
+    <div class="stage-wrap">
+      <div class="frame-shell" id="shell">
+        <div class="frame-bar">
+          <span id="frame-label">Concept A — HR Complexity to Clarity</span>
+          <a id="frame-open" href="concept-a/index.html" target="_blank" rel="noopener">Open full page ↗</a>
+        </div>
+        <iframe id="preview" src="concept-a/index.html" title="Hero concept preview"></iframe>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
+        var vpBtns = Array.prototype.slice.call(document.querySelectorAll(".vp-btn"));
+        var cards = Array.prototype.slice.call(document.querySelectorAll("[data-card]"));
+        var iframe = document.getElementById("preview");
+        var shell = document.getElementById("shell");
+        var label = document.getElementById("frame-label");
+        var openLink = document.getElementById("frame-open");
+
+        tabs.forEach(function (t) {
+          t.addEventListener("click", function () {
+            tabs.forEach(function (x) { x.setAttribute("aria-pressed", x === t ? "true" : "false"); });
+            cards.forEach(function (c) { c.classList.toggle("is-active", c.dataset.card === t.dataset.key); });
+            iframe.src = t.dataset.src;
+            label.textContent = t.dataset.label;
+            openLink.href = t.dataset.src;
+          });
+        });
+
+        vpBtns.forEach(function (b) {
+          b.addEventListener("click", function () {
+            vpBtns.forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+            shell.style.maxWidth = b.dataset.width;
+            iframe.style.height = b.dataset.height;
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>

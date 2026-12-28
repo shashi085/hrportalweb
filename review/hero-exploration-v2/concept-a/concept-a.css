@@ -1,0 +1,59 @@
+/* Revised Concept A — HR Complexity to Clarity
+ * Pure bespoke Scandinavian architectural still-life communicating the transition
+ * from scattered workplace HR objects (calendars, folios, message tiles) into
+ * structured Nordic blue blocks paired with a calm Soft Sage ceramic arch.
+ */
+
+.art-stage-a {
+  width: 100%;
+  max-width: 636px;
+}
+
+.art-stage-a__plate {
+  border-radius: 20px;
+  overflow: hidden;
+  background: var(--nordic-mist);
+  border: 1px solid rgba(26, 45, 62, 0.08);
+  box-shadow: 0 24px 48px -34px rgba(15, 23, 34, 0.24), 0 2px 6px rgba(15, 23, 34, 0.04);
+}
+
+.art-stage-a__plate img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.art-stage-a__legend {
+  margin-top: 0.7rem;
+  padding: 0 0.25rem;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.8125rem;
+  font-weight: 540;
+  color: var(--slate);
+}
+
+.art-stage-a__legend span:last-child {
+  color: var(--deep-slate);
+  text-align: right;
+}
+
+@media (max-width: 1023px) {
+  .art-stage-a__plate {
+    border-radius: 16px;
+  }
+  .art-stage-a__legend {
+    font-size: 0.75rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .art-stage-a__plate {
+    border-radius: 15px;
+  }
+  .art-stage-a__legend {
+    margin-top: 0.55rem;
+    font-size: 0.75rem;
+  }
+}
